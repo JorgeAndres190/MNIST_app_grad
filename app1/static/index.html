@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>MNIST FFN Demo</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+	<main class="app-shell">
+		<section class="dashboard">
+			<header class="title-row">
+				<p class="eyebrow">MNIST Neural Network Walkthrough</p>
+				<h1>From Pixel to Prediction</h1>
+			</header>
+
+			<section class="pipeline-grid" aria-label="MNIST prediction pipeline">
+				<article class="panel panel-left">
+					<h2>Input Image</h2>
+					<p class="panel-copy">Step 1: retrieve a random item from the MNIST test split.</p>
+					<div class="image-frame">
+						<canvas id="mnist-canvas" width="28" height="28" aria-label="Random MNIST digit"></canvas>
+					</div>
+					<p id="image-index" class="metric">Index: -</p>
+					<p id="true-label" class="metric">True Label: -</p>
+					<button id="load-image-button" type="button" class="action-button">Get Random Image</button>
+				</article>
+
+				<article class="panel panel-middle">
+					<h2>Network Path</h2>
+					<p class="panel-copy">Step 2: send this image through the FFN layers.</p>
+					<div id="network-visual" class="network" aria-label="Feed-forward network visualization">
+						<div class="layer">
+							<span class="layer-name">784</span>
+							<span class="layer-role">Input</span>
+						</div>
+						<span class="arrow" id="arrow-1">&gt;</span>
+						<div class="layer">
+							<span class="layer-name">128</span>
+							<span class="layer-role">Dense + ReLU</span>
+						</div>
+						<span class="arrow" id="arrow-2">&gt;</span>
+						<div class="layer">
+							<span class="layer-name">64</span>
+							<span class="layer-role">Dense + ReLU</span>
+						</div>
+						<span class="arrow" id="arrow-3">&gt;</span>
+						<div class="layer">
+							<span class="layer-name">10</span>
+							<span class="layer-role">Logits</span>
+						</div>
+					</div>
+					<button id="predict-button" type="button" class="action-button action-button-alt" disabled>Run Prediction</button>
+					<button id="auto-run-button" type="button" class="action-button action-button-auto">Start Auto Run</button>
+				</article>
+
+				<article class="panel panel-right">
+					<h2>Model Output</h2>
+					<p class="panel-copy">Step 3: compare prediction with the true label.</p>
+					<p id="prediction" class="prediction">Prediction: -</p>
+					<p id="result" class="result">Result: waiting</p>
+					<div id="face" class="face" aria-live="polite">:|</div>
+					<p id="status" class="status">Load an image to begin.</p>
+				</article>
+			</section>
+		</section>
+	</main>
+	<script src="/script.js"></script>
+</body>
+</html>
